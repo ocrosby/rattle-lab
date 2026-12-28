@@ -1,10 +1,11 @@
 # rattle-lab
 
-A reading-first lab for [Rattle](https://github.com/anthropics/rattle), Anthropic's research-preview language for end-to-end machine-checked correctness of AI-written code.
+A reading-first lab for [Rattle](https://github.com/anthropics/rattle), Anthropic's research-preview language for end-to-end machine-checked correctness of AI-written code. This lab explains Rattle by **contrasting it with Rust**, concept by concept.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p align="center">
+  <a href="#syllabus">Syllabus</a> ·
   <a href="#features">Features</a> ·
   <a href="#requirements">Requirements</a> ·
   <a href="#installation">Installation</a> ·
@@ -17,51 +18,52 @@ A reading-first lab for [Rattle](https://github.com/anthropics/rattle), Anthropi
 
 ## Overview
 
-You know Rust — `fn`, `pub`, `&self`, memory safety enforced at compile time. You also know what a precondition and a postcondition are, even if you have never written one that a compiler actually proved.
+If you know Rust, you know what the type system does for you — memory safety, no data races, exhaustive matches — and what it stops at: *functional correctness*. Whether `max(x, y)` really returns the larger of its two arguments, whether a sorting function really sorts, whether a compiler really preserves semantics — the compiler has nothing to say.
 
-Rust proves memory safety but leaves functional correctness to the human: the doc comment says what the function should do, a handful of unit tests sample a few inputs, and you hope. Formal methods tools (Coq, Lean, Dafny) can prove correctness, but you don't write real systems in them, and the gap between them and your actual x86 binary is still an act of faith. This is the gap where AI-generated code is most dangerous — it looks right.
+Rattle's bet is that the same machinery can scale all the way to "is this function correct." A function is annotated with `requires` and `ensures` clauses in a dependent type theory called **AnTT**, the compiler lifts them to proof obligations over its intermediate representation, and verified backends prove MIR-to-x86 lowering. The result: a proof chain from your source code to the bytes Linux loads.
 
-Closing that gap by hand means picking a theorem prover, learning a proof assistant, translating your Rust logic into it, reasoning about every branch, keeping the proof in sync as the code changes, trusting a separate toolchain, and hoping the model of your executable matches the one running on the CPU. Most people stop before step three.
+This lab walks you through Rattle's design by tracking what changes relative to Rust. Every chapter answers: *what does Rattle do differently here, and why?* The upstream [GUIDE.md](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) is the authoritative spec; this lab is my reading of it with Rust comparisons on every page.
 
-Rattle's bet is that machine-checked proofs can fill that gap, with AI models writing the proofs and a small trusted checker confirming them. A function is annotated with `requires` and `ensures` clauses in a dependent type theory called AnTT, the compiler lifts them to proof obligations over MIR, and verified backends prove MIR-to-x86 lowering. From [the upstream `Vec` accessor](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/vec/vec/src/lib.rt):
+> **Status.** Rattle is a research preview, Linux x86-64 + AVX2 only, not security audited, not for production. I'm on macOS/Apple Silicon so this lab is primarily notes; runnable walk-throughs happen on a Linux box or VM.
 
-```rattle
-#[total]
-pub fn at(&self, index: usize) -> &T
-    requires { index < length self.now }
-    ensures { specs.IsAt self.now index result.now }
-{
-    unsafe { &*self.buffer.as_ptr().add(index) }
-}
-```
+## Syllabus
 
-Buys: no bounds check at runtime (the caller proved the index is in range), a specification that stays attached to the code, and a proof chain that reaches all the way down to the bytes Linux loads.
-
-This repo is where I work through Rattle: what the language says, what AnTT does, what the x86 model proves, and what Anthropic's two Agent Skills actually hand to a coding model.
+| # | Chapter | What it answers |
+|---|---------|-----------------|
+| 00 | [Why another language](docs/00-why-another-language.md) | What Rattle fixes about proving AI-written code correct |
+| 01 | [If you're coming from Rust](docs/01-from-rust.md) | The Rust → Rattle translation map |
+| 02 | [The three artifacts](docs/02-three-artifacts.md) | `rattle/`, `antt/`, `x86-model/` — what each one is |
+| 03 | [Contracts: requires and ensures](docs/03-contracts.md) | How a function signature carries a specification |
+| 04 | [Two dialects: Rust and plain Rattle](docs/04-two-dialects.md) | When you need proofs and when you don't |
+| 05 | [Linear vs Drop vs Copy](docs/05-linearity.md) | Why most Rattle types must be consumed |
+| 06 | [Operators need proofs](docs/06-operators.md) | No runtime bounds checks — proven in-bounds instead |
+| 07 | [Panics abort, no unwinding](docs/07-panics.md) | Why `SIGILL` and no `Drop` on panic |
+| 08 | [Leveled mutexes, proven deadlock-free](docs/08-mutexes.md) | Concurrency with proven ordering |
+| 09 | [Proofs in AnTT](docs/09-proofs.md) | What a proof file looks like and how `grind_qf` closes most goals |
+| 10 | [The proof chain: MIR to x86](docs/10-proof-chain.md) | What the verified backend buys over LLVM |
+| 11 | [Agent Skills](docs/11-agent-skills.md) | How the two upstream `skills/` files hand work to a model |
 
 ## Features
 
-- Reading notes tracking the three artifacts upstream ships: `rattle/` (the language), `antt/` (the proof assistant), and `x86-model/` (the formal x86 + Linux model).
-- Worked walk-throughs of the upstream demos: the verified expression-language compiler, the verified zlib, the verified ray tracer.
-- Notes on the two Agent Skills files in upstream `skills/` and what shape of prompt actually produces a discharged proof obligation.
-- Status log of what runs on my hardware and what doesn't (see Requirements below — Rattle is Linux-only).
+- Chapters anchored in Rust idioms the reader already knows.
+- Every quoted snippet comes verbatim from upstream — no invented syntax.
+- Walk-throughs under [`walkthroughs/`](walkthroughs/) tracking Rattle's own example crates (`vec`, `exprc`, `zlib`, `ray_tracer`) at a pinned commit.
+- Honest status: if a claim depends on running the toolchain, this lab marks it illustrative until a Linux run confirms it.
 
 ## Requirements
 
-Rattle's toolchain, per the upstream README:
+Per the upstream [GUIDE.md](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md):
 
 - x86-64 Linux with AVX2
 - 16 GB RAM to run the compiler
 - ~10 GB disk
 - 32 GB RAM and 4–6 hours on 12 cores to bootstrap from source
 
-My own machine is macOS/Apple Silicon, so this lab is primarily a reading lab. The runnable work happens on a Linux box or in a VM; see `docs/running-on-linux.md` once that note exists.
-
-To read along without running the toolchain, you only need a browser and a copy of the upstream repository checked out somewhere for cross-reference.
+To **read** this lab you need only a browser and, for cross-reference, a clone of the upstream `anthropics/rattle` repo.
 
 ## Installation
 
-The install commands below are **illustrative** — they come from upstream docs and I have not executed them on this host (wrong architecture). See [the upstream install docs](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source) as the authoritative source.
+The install commands below are **illustrative**. I have not executed them on this host (wrong architecture). [The upstream build-from-source docs](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source) are authoritative.
 
 ```bash
 git clone https://github.com/anthropics/rattle.git
@@ -69,7 +71,7 @@ cd rattle
 # follow rattle/README.md § Building from source
 ```
 
-For this lab itself, cloning is enough:
+To clone this lab:
 
 ```bash
 git clone https://github.com/ocrosby/rattle-lab.git
@@ -78,18 +80,21 @@ cd rattle-lab
 
 ## Usage
 
-This repository has no runnable toolchain of its own. Open a note in `docs/` or walk the headings in this README.
+This repository has no runnable toolchain of its own. Open a chapter under `docs/` or a walkthrough under `walkthroughs/`.
 
 ## Examples
 
-Not yet written. Planned progression, each a short note with cross-links into upstream code:
+Walk-throughs under [`walkthroughs/`](walkthroughs/). Each is a short note that:
 
-1. `requires` and `ensures` on a pure total function — the smallest possible contract.
-2. The upstream `Vec.at` snippet above, read from both ends: the caller's proof obligation and the elided bounds check.
-3. The [verified expression-language compiler](https://github.com/anthropics/rattle/tree/main/rattle/examples/exprc) — specification as interpreter, theorem as one line.
-4. The [verified zlib](https://github.com/anthropics/rattle/tree/main/rattle/examples/zlib) — three implementations against one 500-line spec, including proven inline AVX-512.
+1. Quotes a snippet verbatim from the upstream repo.
+2. Explains what the contract says and what the proof obligation looks like.
+3. Links to the upstream file at a pinned commit.
 
-Each example will land as `docs/examples/NN-*.md` with the upstream file links and what reading it taught me.
+1. [`01-max-u8`](walkthroughs/01-max-u8/) — the smallest `ensures` example from the guide.
+2. [`02-vec-at`](walkthroughs/02-vec-at/) — bounds-check elision via `requires`.
+3. [`03-word-frequency`](walkthroughs/03-word-frequency/) — the Rust dialect: safety without contracts.
+4. [`04-even-invariant`](walkthroughs/04-even-invariant/) — a type whose invariant is a ghost field.
+5. [`05-upstream-demos`](walkthroughs/05-upstream-demos/) — pointers to the big demos: `exprc`, `zlib`, `ray_tracer`.
 
 ## Configuration
 
@@ -97,13 +102,11 @@ N/A — this is a notes repository. No runtime, no config.
 
 ## Development
 
-Edit markdown, commit, push. There is no build step yet.
-
-When example notes start referencing upstream files, pin them to a specific upstream commit SHA inside the link — Rattle is a research preview and upstream can and will move paths.
+Edit markdown, commit, push. When a snippet references an upstream file, link to it with a specific commit SHA — Rattle is a research preview and upstream can rearrange paths.
 
 ## Contributing
 
-This is a personal learning lab. PRs that correct factual errors in the notes are welcome; PRs that expand scope are not — that's what my other repos are for.
+Personal learning lab. PRs that correct factual errors or broken upstream links are welcome. PRs that expand scope are not.
 
 ## License
 
