@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+TODO.md
+
+# Rattle build artifacts (if a Linux checkout ever lands here)
+target/
+build/
