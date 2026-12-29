@@ -24,7 +24,7 @@ Rattle's bet is that the same machinery can scale all the way to "is this functi
 
 This lab walks you through Rattle's design by tracking what changes relative to Rust. Every chapter answers: *what does Rattle do differently here, and why?* The upstream [GUIDE.md](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) is the authoritative spec; this lab is my reading of it with Rust comparisons on every page.
 
-> **Status.** Rattle is a research preview, Linux x86-64 + AVX2 only, not security audited, not for production. I'm on macOS/Apple Silicon so this lab is primarily notes; runnable walk-throughs happen on a Linux box or VM.
+> **Status.** Rattle is a research preview, Linux x86-64 + AVX2 only, not security audited, not for production. I'm on macOS/Apple Silicon so this lab is primarily notes; runnable walk-throughs happen on a Linux box or VM. The sibling [blood-lab](https://github.com/ocrosby/blood-lab) exercise found real syntax drift in every upstream-docs-sourced snippet when the compiler was actually run — see [`LESSONS.md`](LESSONS.md) for what that implies for trusting this lab's walkthroughs before you run them.
 
 ## Syllabus
 

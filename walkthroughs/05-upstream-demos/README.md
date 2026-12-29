@@ -83,3 +83,5 @@ The two files below are excerpts from upstream `rattle/examples/chunks/`, kept h
 |---|---|
 | [`src/chunks_excerpt.rt`](src/chunks_excerpt.rt) | `rattle/examples/chunks/src/lib.rt` (excerpt — top-level functions only) |
 | [`specs/Lib.antt`](specs/Lib.antt) | `rattle/examples/chunks/specs/Lib.antt` (excerpt — predicate vocabulary) |
+
+> **Status:** these excerpts are verbatim from upstream and should compile at the pinned commit; the surrounding commentary is unverified against a running Rattle toolchain. See [`LESSONS.md`](../../LESSONS.md) for context.

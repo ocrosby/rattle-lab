@@ -83,6 +83,8 @@ From the GUIDE: *this example leaves two goals, which the default tactic in the 
 |---|---|
 | [`src/lib.rt`](src/lib.rt) | The `Even` type + `Model` impl + `new` / `inc2` / `value` methods |
 
+> **Status:** unverified against a running Rattle toolchain. See [`LESSONS.md`](../../LESSONS.md) for context.
+
 ## What you've learned once this is clear
 
 - A `ghost` field is a type-level fact, not a runtime one.

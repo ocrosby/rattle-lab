@@ -70,6 +70,8 @@ Each step tightens the guarantee. You pay more proof work; you get more promise.
 |---|---|
 | [`src/main.rt`](src/main.rt) | `normalize` + `count_words` + `#[cfg(test)]` block — all Rust-dialect |
 
+> **Status:** unverified against a running Rattle toolchain. See [`LESSONS.md`](../../LESSONS.md) for context.
+
 ## What you've learned once this is clear
 
 - The Rust dialect is a gentle on-ramp.

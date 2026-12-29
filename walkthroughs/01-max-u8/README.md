@@ -87,6 +87,8 @@ The Rust version documents the intent in English, hopes the tests cover everythi
 | [`proofs/Lib.antt`](proofs/Lib.antt) | The one-line proof (two `grind_qf` branches) |
 | [`BUILD.bazel`](BUILD.bazel) | A plausible Bazel rule layout (illustrative — see the GUIDE for the real one) |
 
+> **Status:** unverified against a running Rattle toolchain. Rattle requires Linux x86-64 + AVX2; this lab was written on Darwin arm64. See [`LESSONS.md`](../../LESSONS.md) in the repo root for the honest confidence picture — the parallel blood-lab exercise found real syntax drift in every upstream-docs-sourced snippet when the compiler was actually run.
+
 ## What you've learned once this is clear
 
 - A Rattle function's signature can carry a formal specification.

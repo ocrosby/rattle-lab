@@ -81,6 +81,8 @@ Rust has two versions and makes you pick between safety-with-cost and performanc
 | [`src/lib.rt`](src/lib.rt) | `Vec::at` with the `requires` precondition |
 | [`src/caller.rt`](src/caller.rt) | `first_two` and `sum` showing how callers discharge the bound |
 
+> **Status:** unverified against a running Rattle toolchain. See [`LESSONS.md`](../../LESSONS.md) for context.
+
 ## What you've learned once this is clear
 
 - A `requires` clause pushes a proof obligation to the caller.
