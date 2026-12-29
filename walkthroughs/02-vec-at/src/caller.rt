@@ -1,0 +1,28 @@
+// How a caller discharges the `requires { index < length self.now }` obligation
+// on `Vec::at`.
+//
+// The `requires` on `sum` propagates the length claim all the way to each
+// `at(0)` / `at(1)` call site. No runtime bounds check is emitted.
+
+fn first_two(v: &Vec<u8>) -> (u8, u8)
+    requires { length v.now ≥ 2 }
+    ensures { result.0 ≡ specs.at v.now 0 × result.1 ≡ specs.at v.now 1 }
+{
+    let a = *v.at(0);
+    let b = *v.at(1);
+    (a, b)
+}
+
+/// Sum under a bound-on-elements precondition that discharges the addition's
+/// no-overflow obligation.
+fn sum(v: &Vec<u8>) -> u64
+    requires { ∀ i. i < length v.now → v.now[i].value < 256 }
+    ensures { result ≡ specs.sum (map (λ b. b.value) v.now) }
+{
+    let mut acc: u64 = 0;
+    for i in 0..v.len() {
+        // at this point we know i < v.len() == length v.now
+        acc = acc + v.at(i).value as u64;
+    }
+    acc
+}

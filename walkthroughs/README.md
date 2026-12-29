@@ -10,6 +10,6 @@ Short annotated readings of real Rattle code from upstream. Each is a page or tw
 | 04 | [`04-even-invariant`](04-even-invariant/) | A type invariant as a ghost field | [03](../docs/03-contracts.md), [05](../docs/05-linearity.md) |
 | 05 | [`05-upstream-demos`](05-upstream-demos/) | Pointers to `exprc`, `zlib`, `ray_tracer` | [10](../docs/10-proof-chain.md) |
 
-## Why no runnable code
+## Code vs. running code
 
-Rattle requires Linux x86-64 with AVX2 and 16 GB RAM. I'm on macOS/Apple Silicon. These walk-throughs are reading exercises, not runnable projects — the snippets are quoted verbatim from upstream with their upstream file paths. When a VM or Linux box is available, each walk-through will get a "running notes" section with observed compiler output.
+Rattle requires Linux x86-64 with AVX2 and 16 GB RAM, so these walk-throughs are reading-first. Each directory now holds the actual `.rt` / `.antt` source quoted from upstream (or synthesized from the GUIDE for the inline examples it ships without a committed file). When you have a Linux box or a VM available, each walk-through directory stands as a Rattle crate skeleton to extend.

@@ -1,0 +1,16 @@
+// The Vec::at snippet from the upstream Rattle README, demonstrating bounds-check
+// elision via a `requires` clause. The caller must prove index < length self.now
+// at every call; the implementation then uses raw pointer arithmetic with no
+// runtime bounds check.
+//
+// Upstream references this as `rattle/tests/programs/vec/vec/src/lib.rt` —
+// that path does not exist in the actual tree as of the commit this lab was
+// written against; the snippet lives inline in the README.
+
+#[total]
+pub fn at(&self, index: usize) -> &T
+    requires { index < length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &*self.buffer.as_ptr().add(index) }
+}

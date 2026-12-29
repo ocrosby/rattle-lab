@@ -74,6 +74,13 @@ pub fn at_unchecked<T>(v: &Vec<T>, i: usize) -> &T {
 
 Rust has two versions and makes you pick between safety-with-cost and performance-with-UB. Rattle has **one** version: the one the compiler proves safe for you, and it compiles to the fast path.
 
+## Files in this walkthrough
+
+| File | Content |
+|---|---|
+| [`src/lib.rt`](src/lib.rt) | `Vec::at` with the `requires` precondition |
+| [`src/caller.rt`](src/caller.rt) | `first_two` and `sum` showing how callers discharge the bound |
+
 ## What you've learned once this is clear
 
 - A `requires` clause pushes a proof obligation to the caller.

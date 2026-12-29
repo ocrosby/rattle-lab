@@ -74,3 +74,12 @@ When each demo has been read with a local checkout, write a short note here answ
 - What's the one-line theorem?
 - What's the trusted base beyond the standard Rattle one?
 - What's the speed/correctness trade-off made against unverified competitors?
+
+## Files kept here for cross-reference
+
+The two files below are excerpts from upstream `rattle/examples/chunks/`, kept here so the walkthrough's commentary sits alongside the real code. Apache-2.0 upstream.
+
+| File | Upstream path |
+|---|---|
+| [`src/chunks_excerpt.rt`](src/chunks_excerpt.rt) | `rattle/examples/chunks/src/lib.rt` (excerpt — top-level functions only) |
+| [`specs/Lib.antt`](specs/Lib.antt) | `rattle/examples/chunks/specs/Lib.antt` (excerpt — predicate vocabulary) |

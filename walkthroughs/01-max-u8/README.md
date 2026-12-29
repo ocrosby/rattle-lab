@@ -78,6 +78,15 @@ mod tests {
 
 The Rust version documents the intent in English, hopes the tests cover everything, and is fine for a function this small. The Rattle version carries the full specification in the signature — the contract is machine-checked, not sampled.
 
+## Files in this walkthrough
+
+| File | Content |
+|---|---|
+| [`src/Lib.rt`](src/Lib.rt) | The `max` function with its `ensures` clause |
+| [`src/Lib.antt`](src/Lib.antt) | The `larger` specification in AnTT |
+| [`proofs/Lib.antt`](proofs/Lib.antt) | The one-line proof (two `grind_qf` branches) |
+| [`BUILD.bazel`](BUILD.bazel) | A plausible Bazel rule layout (illustrative — see the GUIDE for the real one) |
+
 ## What you've learned once this is clear
 
 - A Rattle function's signature can carry a formal specification.

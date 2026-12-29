@@ -77,6 +77,12 @@ From the GUIDE: *this example leaves two goals, which the default tactic in the 
 - A sorted collection that proves its order invariant.
 - Any wrapper type whose existence is a theorem.
 
+## Files in this walkthrough
+
+| File | Content |
+|---|---|
+| [`src/lib.rt`](src/lib.rt) | The `Even` type + `Model` impl + `new` / `inc2` / `value` methods |
+
 ## What you've learned once this is clear
 
 - A `ghost` field is a type-level fact, not a runtime one.

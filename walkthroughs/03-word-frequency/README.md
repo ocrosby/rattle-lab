@@ -64,6 +64,12 @@ Each step tightens the guarantee. You pay more proof work; you get more promise.
 | Rust (`.rs` or `#![dialect(Rust)]`) | Memory safety, no UB, type correctness | Panics on overflow / OOB / NaN, same as Rust debug mode |
 | Plain Rattle (`.rt`) | — | Overflow / OOB / NaN become proof obligations, not runtime panics; totality attributes |
 
+## Files in this walkthrough
+
+| File | Content |
+|---|---|
+| [`src/main.rt`](src/main.rt) | `normalize` + `count_words` + `#[cfg(test)]` block — all Rust-dialect |
+
 ## What you've learned once this is clear
 
 - The Rust dialect is a gentle on-ramp.

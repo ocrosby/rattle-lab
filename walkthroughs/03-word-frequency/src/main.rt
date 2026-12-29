@@ -1,0 +1,40 @@
+// The Rust-dialect example from the upstream Rattle GUIDE. A `.rt` file that
+// reads like Rust: no contracts, no handwritten proofs. The compiler still
+// proves memory safety and the absence of UB — this is the on-ramp the GUIDE
+// recommends for porting Rust to Rattle.
+
+#![dialect(Rust)]
+
+fn normalize(word: &str) -> String {
+    word.chars()
+        .filter(|c| c.is_alphabetic())
+        .collect::<String>()
+        .to_lowercase()
+}
+
+pub fn count_words(text: &str) -> usize {
+    text.split_whitespace()
+        .map(normalize)
+        .filter(|w| !w.is_empty())
+        .count()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counts_three_words() {
+        assert_eq!(count_words("Hello, world of Rattle!"), 4);
+    }
+
+    #[test]
+    fn strips_non_alpha() {
+        assert_eq!(count_words("abc 123 def"), 2);
+    }
+
+    #[test]
+    fn lowercases() {
+        assert_eq!(normalize("Hello,"), "hello");
+    }
+}

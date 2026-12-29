@@ -1,0 +1,8 @@
+# Illustrative Bazel rule for this crate layout (Rattle uses Bazel per the GUIDE).
+# Not verified against the upstream toolchain — see README.md.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "max_u8",
+    deps = ["@rattle//library/std"],
+)

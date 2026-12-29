@@ -1,0 +1,41 @@
+// A type whose invariant is a ghost field — from the upstream GUIDE.
+// Every `Even` value provably satisfies `n % 2 ≡ 0`.
+
+use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
+
+impl Model for Even {
+    ghost Value = { ℕ };
+    ghost Even = { λ n. n };
+}
+
+impl Even {
+    #[total]
+    pub fn new() -> Even
+        ensures { result ≡ 0 }
+    {
+        Even { n: 0 }
+    }
+
+    /// Adds 2, preserving the invariant.
+    #[total]
+    pub fn inc2(&mut self)
+        requires { self.old.n + 2 < 256 }
+        ensures { self.new ≡ self.old + 2 }
+    {
+        self.n = self.n + 2;
+    }
+
+    /// The model value — only usable in proofs.
+    #[total]
+    pub fn value(&self) -> u8
+        ensures { result ≡ self.now }
+    {
+        self.n
+    }
+}

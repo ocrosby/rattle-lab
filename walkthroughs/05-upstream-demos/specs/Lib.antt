@@ -1,0 +1,31 @@
+-- Excerpt from upstream `rattle/examples/chunks/specs/Lib.antt`. Apache-2.0.
+-- The specification vocabulary for the `chunks` example, naming the three
+-- predicates the `each_chunk` contract uses: HasChunks, AllReady, MayStart, AllDone.
+--
+-- Full source:
+--   https://github.com/anthropics/rattle/blob/main/rattle/examples/chunks/specs/Lib.antt
+
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+
+from Prim.Native.Nat use ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from RattleOwnership.References use MutValue
+from native.List use drop, length, take
+from std.List use List
+
+pub from native.List use get_or, replicate
+
+mod _ {A : Type 0} where
+  -- The one at this place. The last may be shorter than the others.
+  abbrev pub chunk : (size place : ℕ) → List A → List A
+  chunk size place items = take size (drop (place * size) items)
+
+  -- There are this many, and at least one.
+  abbrev pub HasChunks : (count size : ℕ) → List A → Type 0
+  HasChunks count size items = (count - 1) * size < length items × length items ≤ count * size
+
+  -- It holds of each chunk, whatever that ends as. The first has the number `first`.
+  abbrev pub AllReady {𝓁} : (ℕ × MutValue (List A) → Type 𝓁) → (first size : ℕ) → List A → Type 𝓁
+  AllReady P first size items =
+      (place : ℕ) → place * size < length items
+      → (new : List A) → P (first + place, record { old = chunk size place items; new = new })
